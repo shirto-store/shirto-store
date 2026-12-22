@@ -1,5 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { put } from "@vercel/blob";
 import { randomUUID } from "node:crypto";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 
@@ -16,34 +15,57 @@ const ALLOWED: Record<string, string> = {
 
 export async function POST(request: Request) {
   if (!(await isAdminAuthenticated())) {
-    return Response.json({ ok: false, message: "سجّل دخولك للوحة الإدارة أولًا." }, { status: 401 });
+    return Response.json(
+      { ok: false, message: "سجّل دخولك للوحة الإدارة أولاً." },
+      { status: 401 }
+    );
   }
 
   try {
     const form = await request.formData();
-    const files = form.getAll("files").filter((value): value is File => value instanceof File);
-    if (!files.length) return Response.json({ ok: false, message: "اختار صورة الأول." }, { status: 400 });
-    if (files.length > 8) return Response.json({ ok: false, message: "مسموح لحد 8 صور للموديل." }, { status: 400 });
+    const files = form
+      .getAll("files")
+      .filter((value): value is File => value instanceof File);
 
-    const directory = path.join(process.cwd(), "public", "uploads");
-    await mkdir(directory, { recursive: true });
+    if (!files.length) {
+      return Response.json(
+        { ok: false, message: "اختر صورة أولاً." },
+        { status: 400 }
+      );
+    }
+
     const urls: string[] = [];
 
     for (const file of files) {
-      const extension = ALLOWED[file.type];
-      if (!extension) return Response.json({ ok: false, message: "نوع الصورة غير مدعوم. استخدم JPG أو PNG أو WebP." }, { status: 415 });
-      if (file.size < 1 || file.size > MAX_FILE_BYTES) {
-        return Response.json({ ok: false, message: "حجم كل صورة لازم يكون أقل من 7 ميجابايت." }, { status: 413 });
+      const ext = ALLOWED[file.type];
+      if (!ext) {
+        return Response.json(
+          { ok: false, message: "صيغة الصورة غير مدعومة." },
+          { status: 400 }
+        );
       }
-      const filename = `${randomUUID()}.${extension}`;
-      const buffer = Buffer.from(await file.arrayBuffer());
-      await writeFile(path.join(directory, filename), buffer, { flag: "wx" });
-      urls.push(`/uploads/${filename}`);
+
+      if (file.size > MAX_FILE_BYTES) {
+        return Response.json(
+          { ok: false, message: "حجم الصورة يتجاوز الحد المسموح (7MB)." },
+          { status: 400 }
+        );
+      }
+
+      const blob = await put(`products/${randomUUID()}.${ext}`, file, {
+        access: "public",
+        contentType: file.type,
+      });
+
+      urls.push(blob.url);
     }
 
     return Response.json({ ok: true, urls });
   } catch (error) {
-    console.error("Image upload failed:", error);
-    return Response.json({ ok: false, message: "تعذّر رفع الصورة. جرّب ملفًا أصغر." }, { status: 500 });
+    console.error("Upload error:", error);
+    return Response.json(
+      { ok: false, message: "تعذر رفع الصورة." },
+      { status: 500 }
+    );
   }
 }
