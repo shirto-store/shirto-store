@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-labelledby="t">
-  <title id="t">Shirto monogram</title>
-  <path d="M34 44 A62 62 0 0 1 128 40" stroke="#11110F" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M134 60 A62 62 0 0 1 48 132" stroke="#11110F" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M120 38 C104 20 50 20 36 42 C24 62 48 70 72 66 C96 62 114 72 98 94 C86 112 54 126 40 140" stroke="#11110F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M120 38 C104 20 50 20 36 42 C24 62 48 70 72 66" stroke="#11110F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M14 104 C50 100 100 100 146 104" stroke="#11110F" stroke-width="2" stroke-linecap="round"/>
-</svg>
