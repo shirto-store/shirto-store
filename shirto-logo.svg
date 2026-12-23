@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">Shirto</title>
+  <desc id="d">Signature-style Shirto wordmark: a brushed S inside an open circle, with an underline sweep.</desc>
+  <!-- Open circle -->
+  <path d="M158 124 A152 152 0 0 1 452 100" stroke="#11110F" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M478 146 A152 152 0 0 1 200 344" stroke="#11110F" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Brushed S (tapered: thick top sweep → medium waist → thin tail) -->
+  <path d="M446 100 C404 56 262 56 216 112 C180 156 234 180 292 170" stroke="#11110F" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M292 170 C346 160 388 184 356 234" stroke="#11110F" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M356 234 C326 280 236 322 196 356" stroke="#11110F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 356 C176 372 166 388 168 404" stroke="#11110F" stroke-width="6" stroke-linecap="round"/>
+  <!-- Underline sweep -->
+  <path d="M64 272 C190 262 340 260 480 266 C540 269 600 272 640 272" stroke="#11110F" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Wordmark -->
+  <text x="330" y="302" fill="#11110F" font-family="Allura, 'Brush Script MT', cursive" font-size="116">hirto</text>
+</svg>
