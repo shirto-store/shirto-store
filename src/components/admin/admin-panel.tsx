@@ -93,6 +93,41 @@ function ProductEditor({
         <div className="border-t border-ink/10 pt-5 flex flex-wrap gap-x-6 gap-y-3">{[{key:"featured",label:"عرض في الصفحة الرئيسية"},{key:"isNew",label:"موديل جديد"},{key:"bestSeller",label:"الأكثر طلبًا"}].map(({key,label})=><label key={key} className="flex items-center gap-2 text-xs font-bold cursor-pointer"><input type="checkbox" checked={form[key as "featured"|"isNew"|"bestSeller"]} onChange={(event)=>update(key as "featured"|"isNew"|"bestSeller",event.target.checked)} className="accent-ink w-4 h-4"/>{label}</label>)}</div>
 
         {error&&<p className="bg-[#8d4b4214] text-accent text-xs p-3 font-bold">{error}</p>}
+        <div className="border-t border-ink/10 pt-5 space-y-3">
+  <h3 className="text-sm font-extrabold">مخزون كل لون ومقاس</h3>
+  {(form.colors ?? []).map((color: any) => {
+    const colorKey = typeof color === "string" ? color : (color?.name ?? color?.label ?? color?.slug ?? "color");
+    return (
+      <div key={colorKey} className="space-y-2 border-t border-ink/10 pt-3">
+        <p className="text-xs font-bold">{colorKey}</p>
+        <div className="flex flex-wrap gap-2">
+          {(form.sizes ?? []).map((size: string) => {
+            const key = `${colorKey}__${size}`;
+            const val = form.variantStock?.[key] ?? 0;
+            return (
+              <label key={key} className="flex items-center gap-1.5 text-xs">
+                <span>{size}</span>
+                <input
+                  type="number"
+                  min={0}
+                  value={val}
+                  onChange={(e) => {
+                    const qty = Math.max(0, Number(e.target.value) || 0);
+                    setForm((prev: any) => ({
+                      ...prev,
+                      variantStock: { ...(prev.variantStock ?? {}), [key]: qty },
+                    }));
+                  }}
+                  className="w-16 rounded border border-ink/20 px-2 py-1"
+                />
+              </label>
+            );
+          })}
+        </div>
+      </div>
+    );
+  })}
+</div>
         <div className="sticky bottom-0 bg-paper/95 backdrop-blur py-4 border-t border-ink/10 flex gap-3"><button type="submit" disabled={saving} className="btn-primary flex-1 disabled:opacity-60">{saving?"جارٍ الحفظ...":form.id?"حفظ التعديلات":"إضافة الموديل"}</button><button type="button" onClick={onClose} className="btn-secondary">إلغاء</button></div>
       </form>
     </motion.div>
