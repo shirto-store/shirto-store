@@ -13,6 +13,7 @@ export interface Product {
   colors: ColorSwatch[];
   sizes: string[];
   sizeStock?: Record<string, number>;
+  variantStock?: Record<string, number>;
   badge: string | null;
   description: string;
   material: string;
