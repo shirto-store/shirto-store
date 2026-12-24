@@ -47,5 +47,6 @@ const sizeOutOfStock = Boolean(selectedSize) && selectedSizeStock <= 0;
         <div className="mt-8 border-t border-ink/10">{[{id:"description",title:"التفاصيل"},{id:"material",title:"الخامة والعناية"},{id:"shipping",title:"الشحن والاستبدال"}].map((panel)=>{const active=openPanel===panel.id;return <div key={panel.id} className="border-b border-ink/10"><button type="button" aria-expanded={active} onClick={()=>setOpenPanel(active?"":panel.id)} className="w-full py-4 flex justify-between text-xs font-extrabold"><span>{panel.title}</span><span>{active?"−":"+"}</span></button>{active&&<div className="pb-4 text-xs text-muted leading-7">{panel.id==="description"?product.fitNote||product.description||"قطعة من مجموعة Shirto، متوفرة بالمقاسات والألوان الموضحة أعلاه.":panel.id==="material"?<>{product.material||"خامات مختارة بعناية."}<br/>{product.care||"يُرجى الرجوع إلى بطاقة العناية المرفقة مع المنتج."}</>:"تختلف رسوم ومدة الشحن حسب المحافظة. للاستفسار عن الاستبدال أو الاسترجاع تواصل مع فريق خدمة العملاء."}</div>}</div>})}</div>
       </div>
     </div>
-  </section>;
+  </section>
+);
 }
