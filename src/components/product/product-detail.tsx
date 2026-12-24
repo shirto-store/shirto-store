@@ -18,7 +18,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const images = product.images.length ? product.images : ["/images/shirto-editorial-man.jpg"];
   const image = images[activeImage] || images[0];
 const outOfStock = isProductOutOfStock(product);
-const selectedSizeStock = selectedSize ? getSizeStock(product, selectedSize) : product.stock;
+const selectedSizeStock = selectedSize ? (getSizeStock(product, selectedSize) || product.stock) : product.stock;
 const maxQty = Math.max(1, selectedSizeStock);
 const sizeOutOfStock = Boolean(selectedSize) && selectedSizeStock <= 0;
   return <section className="shirto-container pt-8 sm:pt-12 pb-20">
