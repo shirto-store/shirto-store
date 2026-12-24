@@ -46,4 +46,3 @@ const outOfStock = isProductOutOfStock(product);
       </div>
     </article>
   );
-}
