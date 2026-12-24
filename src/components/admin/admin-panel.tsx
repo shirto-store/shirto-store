@@ -60,8 +60,8 @@ function ProductEditor({
       const slug = form.slug.trim() || `model-${Date.now()}`;
     const variantValues = Object.values(form.variantStock ?? {}).map((v) => Math.max(0, Number(v) || 0));
 const totalStock = variantValues.length > 0 ? variantValues.reduce((sum, n) => sum + n, 0) : Math.max(0, Number(form.stock) || 0);
-      const payload = { ...form, slug, price: Number(form.price), oldPrice: form.oldPrice ? Number(form.oldPrice) : null, stock: totalStock, variantStock: form.variantStock ?? {}
-      const response = await fetch(form.id ? `/api/admin/products/${form.id}` : "/api/admin/products", { method: form.id ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const payload = { ...form, slug, price: Number(form.price) || 0, oldPrice: form.oldPrice ? Number(form.oldPrice) : null, stock: totalStock, variantStock: form.variantStock ?? {}, images };
+const response = await fetch(form.id ? `/api/admin/products/${form.id}` : "/api/admin/products", { method: form.id ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.message || "تعذّر حفظ الموديل.");
       onSaved(form.id ? "تم تحديث الموديل بنجاح." : "تمت إضافة الموديل للمتجر.");
