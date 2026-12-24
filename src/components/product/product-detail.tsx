@@ -17,7 +17,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const wished = isWishlisted(product.slug);
   const images = product.images.length ? product.images : ["/images/shirto-editorial-man.jpg"];
   const image = images[activeImage] || images[0];
-const outOfStock = isProductOutOfStock(product);
+const outOfStock = product.stock <= 0;
 const selectedSizeStock = selectedSize ? (getSizeStock(product, selectedSize) || product.stock) : product.stock;
 const maxQty = Math.max(1, selectedSizeStock);
 const sizeOutOfStock = Boolean(selectedSize) && selectedSizeStock <= 0;
