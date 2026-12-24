@@ -12,9 +12,9 @@ type Section = "overview" | "products" | "orders" | "messages" | "shipping" | "s
 type AdminOrder = { id: number; orderNumber: string; customerName: string; phone: string; city: string; address: string; notes: string | null; items: { name: string; qty: number; price: number; size: string; color: string }[]; total: number; status: string; createdAt: string | Date };
 type AdminMessage = { id: number; reference: string; name: string; phone: string; topic: string; message: string; createdAt: string | Date };
 type Stats = { products: number; orders: number; messages: number; revenue: number };
-type EditorData = { id?: number; name: string; slug: string; category: string; price: string; oldPrice: string; stock: string; sizes: string[]; colors: ColorSwatch[]; images: string[]; description: string; material: string; care: string; fitNote: string; badge: string; featured: boolean; isNew: boolean; bestSeller: boolean };
+type EditorData = { id?: number; name: string; slug: string; category: string; price: string; oldPrice: string; stock: string; sizes: string[]; colors: ColorSwatch[]; variantStock?: Record<string, number>; images: string[]; description: string; material: string; care: string; fitNote: string; badge: string; featured: boolean; isNew: boolean; bestSeller: boolean };
 
-const emptyEditor = (): EditorData => ({ name: "", slug: "", category: "men", price: "", oldPrice: "", stock: "1", sizes: ["S","M","L","XL"], colors: [], images: [], description: "", material: "", care: "", fitNote: "", badge: "", featured: false, isNew: false, bestSeller: false });
+const emptyEditor = (): EditorData => ({ name: "", slug: "", category: "men", price: "", oldPrice: "", stock: "1", sizes: ["S","M","L","XL"], colors: [], variantStock: {}, images: [], description: "", material: "", care: "", fitNote: "", badge: "", featured: false, isNew: false, bestSeller: false });
 const NAV: { key: Section; label: string; icon: typeof BagIcon }[] = [
   { key: "overview", label: "نظرة عامة", icon: FabricIcon },
   { key: "products", label: "الموديلات", icon: BagIcon },
