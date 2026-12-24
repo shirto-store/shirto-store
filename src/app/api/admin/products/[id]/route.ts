@@ -26,7 +26,25 @@ function productFields(input: Record<string, unknown>) {
   const sizes = (Array.isArray(input.sizes) ? input.sizes : [])
     .filter((size): size is string => typeof size === "string" && size.trim().length > 0)
     .map((size) => size.trim().slice(0, 20)).slice(0, 12);
-
+const rawVariantStock =
+    input.variantStock && typeof input.variantStock === "object"
+      ? (input.variantStock as Record<string, unknown>)
+      : {};
+  const variantStock: Record<string, number> = {};
+  for (const [key, value] of Object.entries(rawVariantStock)) {
+    const cleanKey = String(key).trim();
+    if (!cleanKey) continue;
+    const num = Number(value);
+    variantStock[cleanKey] = Number.isFinite(num) && num > 0 ? Math.round(num) : 0;
+  }
+  const variantSum = Object.values(variantStock).reduce((sum, n) => sum + n, 0);
+  const fallbackStock = Number(input.stock);
+  const stock =
+    Object.keys(variantStock).length > 0
+      ? variantSum
+      : Number.isFinite(fallbackStock) && fallbackStock > 0
+        ? Math.round(fallbackStock)
+        : 0;
   return {
     slug: (() => { const value = String(input.slug || "").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 100); return value || `shirto-${Date.now()}`; })(),
     name,
@@ -45,7 +63,8 @@ function productFields(input: Record<string, unknown>) {
     bestSeller: Boolean(input.bestSeller),
     isNew: Boolean(input.isNew),
     sortOrder: Math.max(0, Math.round(Number(input.sortOrder) || 0)),
-    stock: Math.max(0, Math.round(Number(input.stock) || 0)),
+    stock,
+variantStock,
   };
 }
 
