@@ -44,17 +44,19 @@ const sizeOutOfStock = Boolean(selectedSize) && selectedSizeStock <= 0;
 
         <div className="mt-6 flex items-start gap-3 bg-warm/70 p-4"><TruckIcon className="w-4 h-4 mt-0.5 shrink-0"/><div className="text-[11px] leading-6"><p className="font-extrabold">توصيل لباب البيت</p><p className="text-muted">الشحن حسب المحافظة — يظهر السعر في خطوة البيانات.</p></div></div>
 
-        <div className="mt-8 border-t border-ink/10">
-         {[
-          { id: "description", title: "التفاصيل", body: product.description || "" },
-          { id: "material", title: "الخامة والعناية", body: product.material || "" },
-          { id: "shipping", title: "الشحن والاستبدال", body: "تختلف رسوم ومدة الشحن حسب المحافظة." },
-        ].map((panel) => (
-          <div key={panel.id} className="border-b border-ink/10 py-3">
-            <p className="text-sm font-semibold">{panel.title}</p>
-            <p className="mt-1 text-xs text-muted">{panel.body}</p>
-          </div>
-        ))}
+     <div className="mt-8 border-t border-ink/10">
+        <div className="border-b border-ink/10 py-3">
+          <p className="text-sm font-semibold">التفاصيل</p>
+          <p className="mt-1 text-xs text-muted">{product.description || ""}</p>
+        </div>
+        <div className="border-b border-ink/10 py-3">
+          <p className="text-sm font-semibold">الخامة والعناية</p>
+          <p className="mt-1 text-xs text-muted">{product.material || ""}</p>
+        </div>
+        <div className="border-b border-ink/10 py-3">
+          <p className="text-sm font-semibold">الشحن والاستبدال</p>
+          <p className="mt-1 text-xs text-muted">تختلف رسوم ومدة الشحن حسب المحافظة.</p>
+        </div>
       </div>
   </section>
 );
