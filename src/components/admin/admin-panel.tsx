@@ -606,7 +606,7 @@ export default function AdminPanel() {
         </AnimatePresence>
       </main>
     </div>
-   <AnimatePresence>{editor&&<ProductEditor initial={editor} onClose={()=>setEditor(null)} onSaved={async(message)=>{setEditor(null);await refresh();setSection("products");notify(message)}}/></AnimatePresence>
+ <AnimatePresence>{editor&&<ProductEditor initial={editor} onClose={()=>setEditor(null)} onSaved={async(message)=>{setEditor(null);await refresh();setSection("products");notify(message)}}/>}</AnimatePresence>
   </div>;
 }
 }
