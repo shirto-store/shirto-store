@@ -227,13 +227,22 @@ export default function SlideDeck({ products, settings, zones }: Props) {
         <article className="deck-slide" aria-hidden={index !== 1} aria-label="2. الملابس والأسعار">
           <div className="deck-slide-inner">
             <div className="shirto-container pt-14 pb-28">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                <BrandLogo size="sm" />
-                <div>
-                  <p className="text-[10px] uppercase tracking-[.22em] text-accent font-extrabold">STEP 02 · THE COLLECTION</p>
-                  <h2 className="serif-display font-extrabold text-3xl sm:text-5xl mt-2">اختار موديلك</h2>
-                  <p className="text-xs sm:text-sm text-muted mt-2">السعر تحت كل قطعة — اختر المقاس واللون ثم أضفها إلى الحقيبة.</p>
-                </div>
+             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+  <div className="flex flex-col items-start gap-2">
+    <BrandLogo size="sm" />
+    <div>
+      <p className="text-[10px] uppercase tracking-[.22em] text-accent font-extrabold">
+        STEP 02 · THE COLLECTION
+      </p>
+      <h2 className="serif-display font-extrabold text-3xl sm:text-5xl mt-2">
+        اختار موديلك
+      </h2>
+      <p className="text-xs sm:text-sm text-muted mt-2">
+        السعر تحت كل قطعة — اختر المقاس واللون ثم أضفها إلى الحقيبة.
+      </p>
+    </div>
+  </div>
+  
                 <div className="relative w-full sm:w-72">
                   <SearchIcon className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
                   <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث عن موديل أو لون" className="input-clean pr-9" aria-label="بحث" />
