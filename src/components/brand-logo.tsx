@@ -30,10 +30,7 @@ export function BrandLogo({
         <path d="M120 38 C104 20 50 20 36 42 C24 62 46 70 72 66" stroke="#11110F" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M14 104 C50 100 100 100 146 104" stroke="#11110F" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span className="flex flex-col items-start -mr-1">
-        <span className={`script-wordmark ${word} leading-[.72] ${dark ? "text-white" : "text-ink"}`}>Shirto</span>
-        <span className="font-display text-[9px] tracking-[.31em] uppercase text-muted mt-[7px] mr-[2px]">STORE</span>
-      </span>
+      
     </Link>
   );
 }
