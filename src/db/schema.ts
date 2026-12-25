@@ -35,6 +35,7 @@ export const products = pgTable("products", {
   reviewsCount: integer("reviews_count").notNull().default(0),
   sortOrder: integer("sort_order").notNull().default(0),
   stock: integer("stock").notNull().default(0),
+  variantStock: jsonb("variant_stock").$type<Record<string, number>>().notNull().default({}),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
