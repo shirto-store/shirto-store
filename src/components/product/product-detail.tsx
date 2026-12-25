@@ -26,7 +26,8 @@ const hasCombo =
   vs != null &&
   (Object.prototype.hasOwnProperty.call(vs, k1) || Object.prototype.hasOwnProperty.call(vs, k2));
 const selectedSizeStock = selectedSize ? (hasCombo ? (vs?.[k1] ?? vs?.[k2] ?? 0) : (getSizeStock(product, selectedSize) ?? 0)) : product.stock;
-  const maxQty = Math.max(1, selectedSizeStock);
+console.log("DEBUG STOCK:", { selectedColor, selectedSize, k1, k2, hasCombo, variantStock: vs, selectedSizeStock, productStock: product.stock });
+const maxQty = Math.max(1, selectedSizeStock);
   const sizeOutOfStock = Boolean(selectedSize) && selectedSizeStock <= 0;
   const materialText = (product as Product & { material?: string }).material || "";
 
