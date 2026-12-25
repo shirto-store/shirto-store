@@ -230,10 +230,10 @@ export default function SlideDeck({ products, settings, zones }: Props) {
              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
   <div className="flex flex-col items-start gap-2">
 <div className="inline-flex items-start gap-2.5 text-foreground/70">
-  <span className="serif-display font-bold tracking-tight text-sm sm:text-base leading-none mt-1">
+  <span className="serif-display italic font-bold tracking-wider text-sm sm:text-base leading-none mt-3">
     Shirto Store
   </span>
-  <span className="-mt-1.5 scale-110 origin-top-left inline-flex">
+  <span className="-mt-2 scale-125 origin-top-left inline-flex">
     <BrandLogo size="sm" />
   </span>
 </div>
