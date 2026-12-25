@@ -19,14 +19,25 @@ export default function ProductDetail({ product }: { product: Product }) {
   const image = images[activeImage] || images[0];
   const outOfStock = product.stock <= 0;
 const vs = (product as Product & { variantStock?: Record<string, number> }).variantStock;
-const k1 = `${selectedColor}__${selectedSize}`;
-const k2 = `${selectedColor}:${selectedSize}`;
-const hasCombo =
-  Boolean(selectedColor && selectedSize) &&
-  vs != null &&
-  (Object.prototype.hasOwnProperty.call(vs, k1) || Object.prototype.hasOwnProperty.call(vs, k2));
-const selectedSizeStock = selectedSize ? (hasCombo ? (vs?.[k1] ?? vs?.[k2] ?? 0) : (getSizeStock(product, selectedSize) ?? 0)) : product.stock;
-console.log("DEBUG STOCK:", { selectedColor, selectedSize, k1, k2, hasCombo, variantStock: vs, selectedSizeStock, productStock: product.stock });
+const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
+const cNorm = norm(selectedColor || "");
+const sNorm = norm(selectedSize || "");
+
+let matchedStock: number | undefined;
+if (vs && cNorm && sNorm) {
+  for (const [rawKey, val] of Object.entries(vs)) {
+    const cleanKey = norm(rawKey);
+    const parts = cleanKey.split(/__|:/);
+    if (parts.length === 2 && norm(parts[0]) === cNorm && norm(parts[1]) === sNorm) {
+      matchedStock = Number(val);
+      break;
+    }
+  }
+}
+
+const selectedSizeStock = selectedSize
+  ? (matchedStock !== undefined ? matchedStock : 0)
+  : product.stock;
 const maxQty = Math.max(1, selectedSizeStock);
   const sizeOutOfStock = Boolean(selectedSize) && selectedSizeStock <= 0;
   const materialText = (product as Product & { material?: string }).material || "";
