@@ -229,11 +229,13 @@ export default function SlideDeck({ products, settings, zones }: Props) {
             <div className="shirto-container pt-14 pb-28">
              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
   <div className="flex flex-col items-start gap-2">
-<div className="inline-flex items-center gap-2.5 text-foreground/70">
-  <span className="serif-display font-bold tracking-tight text-sm sm:text-base leading-none">
+<div className="inline-flex items-start gap-2.5 text-foreground/70">
+  <span className="serif-display font-bold tracking-tight text-sm sm:text-base leading-none mt-1">
     Shirto Store
   </span>
-  <BrandLogo size="sm" />
+  <span className="-mt-1.5 scale-110 origin-top-left inline-flex">
+    <BrandLogo size="sm" />
+  </span>
 </div>
     <div>
       <p className="text-[10px] uppercase tracking-[.22em] text-accent font-extrabold">
