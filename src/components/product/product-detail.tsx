@@ -18,7 +18,14 @@ export default function ProductDetail({ product }: { product: Product }) {
   const images = product.images.length ? product.images : ["/images/shirto-editorial-man.jpg"];
   const image = images[activeImage] || images[0];
   const outOfStock = product.stock <= 0;
-  const selectedSizeStock = selectedSize ? (getSizeStock(product, selectedSize) || product.stock) : product.stock;
+const vs = (product as Product & { variantStock?: Record<string, number> }).variantStock;
+const k1 = `${selectedColor}__${selectedSize}`;
+const k2 = `${selectedColor}:${selectedSize}`;
+const hasCombo =
+  Boolean(selectedColor && selectedSize) &&
+  vs != null &&
+  (Object.prototype.hasOwnProperty.call(vs, k1) || Object.prototype.hasOwnProperty.call(vs, k2));
+const selectedSizeStock = selectedSize ? (hasCombo ? (vs?.[k1] ?? vs?.[k2] ?? 0) : (getSizeStock(product, selectedSize) ?? 0)) : product.stock;
   const maxQty = Math.max(1, selectedSizeStock);
   const sizeOutOfStock = Boolean(selectedSize) && selectedSizeStock <= 0;
   const materialText = (product as Product & { material?: string }).material || "";
