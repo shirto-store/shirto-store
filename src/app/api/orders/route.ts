@@ -53,13 +53,60 @@ export async function POST(request: Request) {
     const orderNumber = `SH-${Date.now().toString(36).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
     await ensureDbReady();
     await db.transaction(async (tx) => {
-      for (const item of items) {
-        const [reserved] = await tx.update(products)
-          .set({ stock: sql`${products.stock} - ${item.qty}` })
-          .where(and(eq(products.slug, item.slug), gte(products.stock, item.qty)))
-          .returning({ id: products.id });
-        if (!reserved) throw new Error(`لم تعد الكمية المطلوبة من ${item.name} متاحة.`);
+    for (const item of items) {
+      const [current] = await tx
+        .select({
+          id: products.id,
+          stock: products.stock,
+          variantStock: products.variantStock,
+        })
+        .from(products)
+        .where(eq(products.slug, item.slug));
+
+      if (!current || Number(current.stock ?? 0) < item.qty) {
+        throw new Error(`لم تعد الكمية المطلوبة من ${item.name} متاحة.`);
       }
+
+      const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
+      const vs: Record<string, number> = {
+        ...((current.variantStock as Record<string, number> | null) ?? {}),
+      };
+
+      const cNorm = norm(item.color || "");
+      const sNorm = norm(item.size || "");
+      let matchedKey: string | null = null;
+
+      if (cNorm && sNorm) {
+        for (const key of Object.keys(vs)) {
+          const parts = norm(key).split(/__|:/);
+          if (parts.length === 2 && norm(parts[0]) === cNorm && norm(parts[1]) === sNorm) {
+            matchedKey = key;
+            break;
+          }
+        }
+      }
+
+      if (matchedKey) {
+        const currentVarQty = Number(vs[matchedKey] ?? 0);
+        if (currentVarQty < item.qty) {
+          throw new Error(`لم تعد الكمية المطلوبة من ${item.name} متاحة.`);
+        }
+        vs[matchedKey] = currentVarQty - item.qty;
+      }
+
+      const [reserved] = await tx
+        .update(products)
+        .set({
+          stock: sql`${products.stock} - ${item.qty}`,
+          variantStock: vs,
+        })
+        .where(and(eq(products.id, current.id), gte(products.stock, item.qty)))
+        .returning({ id: products.id });
+
+      if (!reserved) {
+        throw new Error(`لم تعد الكمية المطلوبة من ${item.name} متاحة.`);
+      }
+    }
       await tx.insert(orders).values({ orderNumber, customerName, phone, city, address, notes: notes || null, items, subtotal, shipping, total, status: "pending" });
     });
 
