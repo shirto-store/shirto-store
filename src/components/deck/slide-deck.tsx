@@ -229,7 +229,12 @@ export default function SlideDeck({ products, settings, zones }: Props) {
             <div className="shirto-container pt-14 pb-28">
              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
   <div className="flex flex-col items-start gap-2">
-    <BrandLogo size="sm" />
+ <div className="flex items-center gap-2">
+  <BrandLogo size="sm" />
+  <span className="serif-display font-extrabold tracking-tight text-sm sm:text-base">
+    Shirto Store
+  </span>
+</div>
     <div>
       <p className="text-[10px] uppercase tracking-[.22em] text-accent font-extrabold">
         STEP 02 · THE COLLECTION
