@@ -44,9 +44,11 @@ async function createTablesIfMissing() {
       reviews_count integer NOT NULL DEFAULT 0,
       sort_order integer NOT NULL DEFAULT 0,
       stock integer NOT NULL DEFAULT 0,
+      variant_stock jsonb NOT NULL DEFAULT '{}'::jsonb,
       created_at timestamptz NOT NULL DEFAULT now()
     );
     ALTER TABLE products ADD COLUMN IF NOT EXISTS stock integer NOT NULL DEFAULT 0;
+    ALTER TABLE products ADD COLUMN IF NOT EXISTS variant_stock jsonb NOT NULL DEFAULT '{}'::jsonb;
     CREATE TABLE IF NOT EXISTS orders (
       id serial PRIMARY KEY,
       order_number text NOT NULL UNIQUE,
@@ -131,7 +133,23 @@ export function ensureDbReady(): Promise<void> {
 
 type ProductRow = typeof products.$inferSelect;
 
+function normalizeVariantStock(raw: unknown): Record<string, number> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const result: Record<string, number> = {};
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    const num = Number(value);
+    if (Number.isFinite(num) && num >= 0) {
+      result[key] = Math.floor(num);
+    }
+  }
+  return result;
+}
+
 function rowToProduct(row: ProductRow): Product {
+  const rawVariantStock =
+    (row as ProductRow & { variantStock?: unknown; variant_stock?: unknown }).variantStock ??
+    (row as ProductRow & { variantStock?: unknown; variant_stock?: unknown }).variant_stock;
+
   return {
     id: row.id,
     slug: row.slug,
@@ -155,6 +173,7 @@ function rowToProduct(row: ProductRow): Product {
     reviewsCount: row.reviewsCount,
     sortOrder: row.sortOrder,
     stock: row.stock,
+    variantStock: normalizeVariantStock(rawVariantStock),
     createdAt: row.createdAt.toISOString(),
   };
 }
