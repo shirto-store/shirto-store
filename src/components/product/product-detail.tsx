@@ -193,25 +193,31 @@ export default function ProductDetail({ product }: { product: Product }) {
                 <PlusIcon className="w-3.5 h-3.5" />
               </button>
             </div>
-            <button
-              type="button"
-              disabled={product.stock === 0}
-              onClick={() => addToCart(product, selectedSize, selectedColor, quantity)}
-              className="btn-primary flex-1 disabled:bg-stone disabled:border-stone"
-            >
-              <BagIcon className="w-4 h-4" />
-              {product.stock === 0 ? "غير متوفر حاليًا" : "أضف إلى الحقيبة"}
-            </button>
-          </div>
+           <button
+  type="button"
+  disabled={sizeOutOfStock}
+  onClick={() => {
+    if (sizeOutOfStock) return;
+    addToCart(product, selectedSize, selectedColor, quantity);
+  }}
+  className="btn-primary flex-1 disabled:bg-stone disabled:border-stone disabled:opacity-50 disabled:cursor-not-allowed"
+>
+  <BagIcon className="w-4 h-4" />
+  {sizeOutOfStock ? "غير متوفر حاليًا" : "أضف إلى الحقيبة"}
+</button>
+</div>
 
-          <button
-            type="button"
-            disabled={outOfStock}
-            onClick={() => buyNow(product, selectedSize, selectedColor, quantity)}
-            className="mt-3 w-full btn-secondary disabled:opacity-50"
-          >
-            اشترِ الآن
-          </button>
+<button
+  type="button"
+  disabled={sizeOutOfStock}
+  onClick={() => {
+    if (sizeOutOfStock) return;
+    buyNow(product, selectedSize, selectedColor, quantity);
+  }}
+  className="mt-3 w-full btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+>
+  اشترِ الآن
+</button>
 
           <div className="mt-6 flex items-start gap-3 bg-warm/70 p-4">
             <TruckIcon className="w-4 h-4 mt-0.5 shrink-0" />
