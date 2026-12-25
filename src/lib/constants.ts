@@ -1,4 +1,4 @@
-export const BRAND_NAME = "";
+export const BRAND_NAME = "shirto store";
 export const DEFAULT_SHIPPING_FEE = 80;
 export const DEFAULT_FREE_SHIPPING_LIMIT = 0;
 export const DEFAULT_CURRENCY = "ج.م";
