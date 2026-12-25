@@ -206,7 +206,7 @@ export default function SlideDeck({ products, settings, zones }: Props) {
                 <img src="/shirto-logo.svg" alt="شعار Shirto" className="w-full h-auto" />
               </div>
               <p className="rise rise-2 -mt-1 font-display text-[11px] sm:text-xs tracking-[.42em] uppercase text-muted">STORE</p>
-              <h1 className="rise rise-3 mt-8 serif-display font-extrabold text-[40px] sm:text-[62px] lg:text-[74px] leading-[1.15] text-ink">{settings.storeName || "Shirto Store"}</h1>
+              <h1 className="rise rise-3 mt-8 serif-display font-extrabold text-[40px] sm:text-[62px] lg:text-[74px] leading-[1.15] text-ink"></h1>
               <p className="rise rise-4 mt-5 max-w-md text-sm sm:text-base text-muted leading-8">قطعة بسيطة، حضور مختلف. اختار موديلك، اكتب بياناتك، وأكّد طلبك على واتساب في أربع خطوات.</p>
               <div className="rise rise-4 mt-9 flex flex-wrap items-center justify-center gap-3">
                 <button type="button" onClick={() => goTo(1)} className="btn-primary">ابدأ التسوق<ArrowLeftIcon className="w-4 h-4" /></button>
