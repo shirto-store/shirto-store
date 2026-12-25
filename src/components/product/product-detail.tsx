@@ -164,12 +164,17 @@ export default function ProductDetail({ product }: { product: Product }) {
             </div>
           )}
 
-          {sizeOutOfStock ? (
-            <p className="mt-4 text-[11px] text-accent font-bold">نفد هذا المقاس</p>
-          ) : (
-            <p className="mt-4 text-[11px] text-muted font-medium">المقاس متاح</p>
-          )}
-
+        {sizeOutOfStock ? (
+  <p className="mt-4 text-[11px] text-accent font-bold">نفد هذا المقاس</p>
+) : (
+  <p className="mt-4 text-[11px] text-muted font-medium">
+    متاح{" "}
+    {product.variantStock?.[`${selectedColor}__${selectedSize}`] ??
+      product.variantStock?.[`${selectedColor}:${selectedSize}`] ??
+      product.variantStock?.[selectedSize] ??
+      product.stock}
+  </p>
+)}
           <div className="mt-8 pt-6 border-t border-ink/10 flex items-center gap-3">
             <div className="flex items-center border border-ink/15 h-12" dir="ltr">
               <button
