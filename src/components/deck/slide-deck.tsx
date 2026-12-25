@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import type { Product } from "@/lib/products-data";
 import { useShop } from "@/context/shop-context";
 import {
@@ -227,6 +228,7 @@ export default function SlideDeck({ products, settings, zones }: Props) {
           <div className="deck-slide-inner">
             <div className="shirto-container pt-14 pb-28">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <BrandLogo size="sm" />
                 <div>
                   <p className="text-[10px] uppercase tracking-[.22em] text-accent font-extrabold">STEP 02 · THE COLLECTION</p>
                   <h2 className="serif-display font-extrabold text-3xl sm:text-5xl mt-2">اختار موديلك</h2>
